@@ -71,9 +71,9 @@ export default function Report({
 
       {/* gaps */}
       <div>
-        <SectionHead label="Reliability gaps" count={failed.length} accent="#e85d5d" />
+        <SectionHead label="Reliability gaps" count={failed.length} accent="#14171a" />
         {failed.length === 0 ? (
-          <p className="mt-4 font-mono text-[13px] text-[#46d39a]">// clean run — no gaps detected</p>
+          <p className="mt-4 font-mono text-[13px] text-ink-dim">// clean run — no gaps detected</p>
         ) : (
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {failed.map((c) => (
@@ -88,7 +88,7 @@ export default function Report({
       {/* silent failures */}
       {silentEnabled && (
         <div>
-          <SectionHead label="Silent failures" count={flagged.length} accent="#8b9cf0" />
+          <SectionHead label="Silent failures" count={flagged.length} accent="#474d54" />
           <p className="mt-2 font-sans text-[13px] leading-relaxed text-ink-dim">
             Dropped-intent flags from the judge{judgeLabel ? ` · ${judgeLabel}` : ""}. Not counted in the
             score — receipts for what string matching misses.
@@ -121,7 +121,7 @@ function SectionHead({ label, count, accent }: { label: string; count: number; a
   return (
     <div className="flex items-center gap-3 border-b border-line pb-3">
       <h2 className="font-mono text-[12px] uppercase tracking-[0.2em] text-ink">{label}</h2>
-      <span className="font-mono text-[12px] tabular-nums" style={{ color: count > 0 ? accent : "#46d39a" }}>
+      <span className="font-mono text-[12px] tabular-nums" style={{ color: count > 0 ? accent : "#98a0a8" }}>
         {pad(count)}
       </span>
     </div>

@@ -2,6 +2,7 @@ import { useRun } from "./lib/useRun";
 import ScorePanel from "./components/ScorePanel";
 import AgentInput from "./components/AgentInput";
 import Report from "./components/Report";
+import Capabilities from "./components/Capabilities";
 
 export default function App() {
   const { state, run, reset } = useRun();
@@ -13,19 +14,13 @@ export default function App() {
       <div className="mx-auto max-w-6xl px-6 py-10">
         {/* header */}
         <header className="mb-12 flex items-end justify-between border-b border-line pb-6">
-          <div className="flex items-center gap-3.5">
-            <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden className="shrink-0">
-              <circle cx="16" cy="16" r="9" fill="none" stroke="#46d39a" strokeWidth="2" />
-              <circle cx="16" cy="16" r="2.6" fill="#46d39a" />
-            </svg>
-            <div>
-              <h1 className="font-mono text-[15px] font-semibold uppercase tracking-[0.32em] text-ink">
-                Agnost
-              </h1>
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink-faint">
-                reliability instrument
-              </p>
-            </div>
+          <div>
+            <h1 className="font-mono text-[15px] font-semibold uppercase tracking-[0.32em] text-ink">
+              Agnost
+            </h1>
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink-faint">
+              reliability instrument
+            </p>
           </div>
           <div className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint sm:block">
             {state.agentLabel ? (
@@ -70,6 +65,8 @@ export default function App() {
             </div>
           </main>
         )}
+
+        {!showReport && <Capabilities />}
       </div>
     </div>
   );

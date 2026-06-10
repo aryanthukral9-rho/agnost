@@ -112,7 +112,7 @@ export default function AgentInput({ running, onRun }: Props) {
       <button
         onClick={handleRun}
         disabled={running || !endpointReady}
-        className="mt-6 w-full rounded-md bg-ink py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-void transition-colors enabled:hover:bg-white disabled:cursor-not-allowed disabled:opacity-30"
+        className="mt-6 w-full rounded-md bg-ink py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-void transition-colors enabled:hover:bg-[#2b3138] disabled:cursor-not-allowed disabled:opacity-30"
       >
         {running ? "Running…" : "Run test →"}
       </button>
@@ -173,7 +173,7 @@ function Field({
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
         className="w-full rounded-md border border-line bg-void px-3 py-2 font-mono text-[13px] text-ink placeholder-ink-faint outline-none transition-colors focus:border-line-bright"
-        style={{ caretColor: "#46d39a" }}
+        style={{ caretColor: "#14171a" }}
       />
     </label>
   );

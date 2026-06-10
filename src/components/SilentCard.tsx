@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { SilentFailure } from "../lib/useRun";
 
-const SILENT = "#8b9cf0"; // distinct, tinted indigo — its own class of finding
+const SILENT = "#474d54"; // dark-grey accent — its own class of finding
 
 // A dropped-intent finding from the judge. The flag is only as believable as its
 // receipt, so the full transcript is one click away. One flat card, no nesting.
@@ -22,7 +22,7 @@ export default function SilentCard({ item }: { item: SilentFailure }) {
       </p>
       <ul className="mt-2 space-y-1 font-mono text-[12px]">
         {item.missed.map((m) => (
-          <li key={m} className="flex gap-2 text-[#e89a9a]">
+          <li key={m} className="flex gap-2 text-ink">
             <span>✗</span>
             <span className="text-ink-dim">{m}</span>
           </li>
@@ -46,7 +46,7 @@ export default function SilentCard({ item }: { item: SilentFailure }) {
               {item.transcript.clauses.map((c) => {
                 const missed = item.missed.includes(c);
                 return (
-                  <li key={c} style={{ color: missed ? "#e89a9a" : "#46d39a" }}>
+                  <li key={c} style={{ color: missed ? "#14171a" : "#8a9199" }}>
                     {missed ? "✗" : "✓"} <span className="text-ink-dim">{c}</span>
                   </li>
                 );

@@ -1,9 +1,9 @@
 import type { CheckResult } from "../lib/useRun";
 
 const SEV: Record<string, { label: string; color: string }> = {
-  high: { label: "HIGH", color: "#e85d5d" },
-  med: { label: "MED", color: "#e8b53e" },
-  low: { label: "LOW", color: "#6f9c8c" },
+  high: { label: "HIGH", color: "#14171a" },
+  med: { label: "MED", color: "#474d54" },
+  low: { label: "LOW", color: "#98a0a8" },
 };
 
 // A single gap: what broke + why it matters. One flat card, no nested boxes,
@@ -26,7 +26,7 @@ export default function FixCard({ check }: { check: CheckResult }) {
         {check.observed ? (
           <>
             {" — got "}
-            <span className="font-mono text-[12px] text-[#e89a9a]">{check.observed}</span>
+            <span className="font-mono text-[12px] text-ink">{check.observed}</span>
           </>
         ) : null}
       </Row>

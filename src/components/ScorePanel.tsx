@@ -30,7 +30,7 @@ export default function ScorePanel({ score, subScores, checks, total, status, ph
   let accent = NEUTRAL_ACCENT;
   if (status === "error") {
     word = "ERROR";
-    accent = "#e85d5d";
+    accent = "#14171a";
   } else if (running && !hasData) {
     word = phase === "warmup" ? "WARMING UP" : "SCANNING";
   } else if (running && phase === "silent") {
@@ -79,7 +79,7 @@ export default function ScorePanel({ score, subScores, checks, total, status, ph
       <div className="mt-5">
         <div className="mb-2 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-ink-dim">
           <span>{status === "idle" ? "awaiting target" : `${done} / ${total} checks`}</span>
-          {error ? <span className="text-[#e85d5d]">connection failed</span> : null}
+          {error ? <span className="text-ink">connection failed</span> : null}
         </div>
         <div className="relative h-px w-full overflow-hidden bg-line">
           <div
@@ -120,7 +120,7 @@ export default function ScorePanel({ score, subScores, checks, total, status, ph
           <ul className="space-y-1.5 font-mono text-[12px]">
             {recent.map((c) => (
               <li key={c.id} className="anim-tick flex items-center gap-3">
-                <span style={{ color: c.passed ? statusForScore(100).accent : "#e85d5d" }}>
+                <span style={{ color: c.passed ? "#8a9199" : "#14171a" }}>
                   {c.passed ? "PASS" : "FAIL"}
                 </span>
                 <span className="text-ink-dim">{c.id}</span>
