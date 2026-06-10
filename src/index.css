@@ -1,7 +1,26 @@
 @import "tailwindcss";
 
+/* ───────────────────────────────────────────────────────────────────────
+   Agnost — "reliability instrument" theme.
+   Tinted cool-slate neutrals (never pure black/gray), one score-driven
+   accent, hairline structure, no glows, no nested cards.
+   ─────────────────────────────────────────────────────────────────────── */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* tinted neutrals (cool, slightly green-leaning to harmonize with the accent) */
+  --color-void: #0a0d0c;
+  --color-panel: #0e1211;
+  --color-ink: #e7ece9;
+  --color-ink-dim: #899491;
+  --color-ink-faint: #59635f;
+  --color-line: #1c2421;
+  --color-line-bright: #2a332f;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 html,
@@ -12,26 +31,98 @@ body,
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1100px 600px at 50% -10%, #1b2440 0%, transparent 60%),
-    radial-gradient(900px 500px at 90% 110%, #2a1530 0%, transparent 55%),
-    #0a0d18;
-  color: #e7ecff;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background-color: var(--color-void);
+  /* faint engineering grid + a single cool wash (no glow, no purple) */
+  background-image:
+    linear-gradient(to right, rgba(160, 200, 185, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 200, 185, 0.022) 1px, transparent 1px),
+    radial-gradient(1200px 700px at 78% -15%, rgba(70, 211, 154, 0.05), transparent 70%);
+  background-size:
+    62px 62px,
+    62px 62px,
+    100% 100%;
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Meme face animation kit — intensity escalates with tier (set via --shake). */
-@keyframes agnost-shake {
-  0%, 100% { transform: translate(0, 0) rotate(0deg); }
-  20% { transform: translate(calc(var(--shake) * -1px), calc(var(--shake) * 0.6px)) rotate(calc(var(--shake) * -0.4deg)); }
-  40% { transform: translate(calc(var(--shake) * 1px), calc(var(--shake) * -0.5px)) rotate(calc(var(--shake) * 0.4deg)); }
-  60% { transform: translate(calc(var(--shake) * -0.8px), calc(var(--shake) * 0.4px)) rotate(calc(var(--shake) * -0.3deg)); }
-  80% { transform: translate(calc(var(--shake) * 0.7px), calc(var(--shake) * -0.3px)) rotate(calc(var(--shake) * 0.3deg)); }
+::selection {
+  background: rgba(70, 211, 154, 0.22);
 }
 
-@keyframes agnost-pop {
-  0% { transform: scale(0.96); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+/* thin, restrained scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-bright) transparent;
 }
 
-.animate-pop { animation: agnost-pop 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+/* ── motion: smooth ease-out only, no bounce/elastic, no glow ── */
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-row {
+  animation: rowIn 0.42s cubic-bezier(0.22, 0.7, 0.18, 1) both;
+}
+
+@keyframes tick {
+  0% {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-tick {
+  animation: tick 0.28s ease-out both;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+.anim-blink {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+/* slow indeterminate sweep for the active progress rail (thin, not a glow) */
+@keyframes railSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+.anim-rail {
+  animation: railSweep 1.6s ease-in-out infinite;
+}
+
+@keyframes numShift {
+  from {
+    opacity: 0.45;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-num {
+  animation: numShift 0.3s ease-out;
+}

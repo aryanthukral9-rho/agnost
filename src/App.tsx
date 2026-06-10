@@ -1,6 +1,5 @@
 import { useRun } from "./lib/useRun";
-import MemeFace from "./components/MemeFace";
-import ScoreReadout from "./components/ScoreReadout";
+import ScorePanel from "./components/ScorePanel";
 import AgentInput from "./components/AgentInput";
 import Report from "./components/Report";
 
@@ -10,72 +9,68 @@ export default function App() {
   const showReport = state.status === "done" && state.finalScore !== null;
 
   return (
-    <div className="mx-auto flex min-h-full max-w-5xl flex-col px-5 py-8">
-      {/* header */}
-      <header className="mb-8 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">😅</span>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight">Agnost</h1>
-            <p className="text-xs text-white/45">agent reliability tester</p>
+    <div className="min-h-full">
+      <div className="mx-auto max-w-6xl px-6 py-10">
+        {/* header */}
+        <header className="mb-12 flex items-end justify-between border-b border-line pb-6">
+          <div className="flex items-center gap-3.5">
+            <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden className="shrink-0">
+              <circle cx="16" cy="16" r="9" fill="none" stroke="#46d39a" strokeWidth="2" />
+              <circle cx="16" cy="16" r="2.6" fill="#46d39a" />
+            </svg>
+            <div>
+              <h1 className="font-mono text-[15px] font-semibold uppercase tracking-[0.32em] text-ink">
+                Agnost
+              </h1>
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-ink-faint">
+                reliability instrument
+              </p>
+            </div>
           </div>
-        </div>
-        {state.agentLabel ? (
-          <span className="hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/55 sm:inline">
-            testing: {state.agentLabel}
-          </span>
-        ) : null}
-      </header>
+          <div className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-ink-faint sm:block">
+            {state.agentLabel ? (
+              <span>
+                target · <span className="text-ink-dim">{state.agentLabel}</span>
+              </span>
+            ) : (
+              <span>24 checks · 4 categories</span>
+            )}
+          </div>
+        </header>
 
-      {showReport ? (
-        <Report
-          finalScore={state.finalScore!}
-          subScores={state.subScores}
-          checks={state.checks}
-          silentEnabled={state.silentEnabled}
-          judgeLabel={state.judgeLabel}
-          silentFailures={state.silentFailures}
-          onReset={reset}
-        />
-      ) : (
-        <main className="grid flex-1 items-center gap-10 md:grid-cols-[1fr_minmax(320px,380px)]">
-          {/* HERO: the meme face */}
-          <section className="order-1 flex flex-col items-center justify-center gap-5 py-6">
-            <MemeFace score={state.rollingScore} running={running} />
-            {(running || state.checks.length > 0) && (
-              <ScoreReadout
-                score={state.rollingScore}
-                done={state.checks.length}
-                total={state.total}
-                running={running}
-              />
-            )}
-            {running && state.phase === "warmup" && (
-              <p className="text-xs text-white/50">warming up the agent (loading model)…</p>
-            )}
-            {running && state.phase === "silent" && (
-              <p className="text-xs text-fuchsia-300/70">judging dropped intent…</p>
-            )}
-            {state.status === "error" && (
-              <p className="max-w-sm text-center text-sm text-rose-300">
-                Couldn’t reach that agent: {state.error}. Check the URL/model and try again — or run the
-                demo agent.
-              </p>
-            )}
-          </section>
-
-          {/* controls */}
-          <aside className="order-2 w-full">
-            <AgentInput running={running} onRun={run} />
-            {state.status === "idle" && (
-              <p className="mt-4 px-1 text-xs leading-relaxed text-white/40">
-                Agnost runs 24 reliability checks across consistency, instruction-following, format/tool
-                correctness, and safety — then shows you exactly what broke and why.
-              </p>
-            )}
-          </aside>
-        </main>
-      )}
+        {showReport ? (
+          <Report
+            finalScore={state.finalScore!}
+            subScores={state.subScores}
+            checks={state.checks}
+            silentEnabled={state.silentEnabled}
+            judgeLabel={state.judgeLabel}
+            silentFailures={state.silentFailures}
+            onReset={reset}
+          />
+        ) : (
+          <main className="grid items-start gap-6 lg:grid-cols-[1.45fr_1fr] lg:gap-8">
+            <ScorePanel
+              score={state.rollingScore}
+              subScores={state.subScores}
+              checks={state.checks}
+              total={state.total}
+              status={state.status}
+              phase={state.phase}
+              error={state.error}
+            />
+            <div className="space-y-4">
+              <AgentInput running={running} onRun={run} />
+              {state.status === "idle" && (
+                <p className="px-1 font-sans text-[12px] leading-relaxed text-ink-faint">
+                  Streams 24 reliability checks — consistency, instruction-following, format/tool
+                  correctness, and safety — then reports exactly what broke and why.
+                </p>
+              )}
+            </div>
+          </main>
+        )}
+      </div>
     </div>
   );
 }
