@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="g4" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#ffd9b0"/>
+      <stop offset="55%" stop-color="#f4913f"/>
+      <stop offset="100%" stop-color="#c75a16"/>
+    </radialGradient>
+  </defs>
+  <circle cx="256" cy="256" r="180" fill="url(#g4)" stroke="#8f3d0c" stroke-width="6"/>
+  <!-- strained brows -->
+  <path d="M168 198 q30 8 56 22" fill="none" stroke="#5e2a06" stroke-width="11" stroke-linecap="round"/>
+  <path d="M344 198 q-30 8 -56 22" fill="none" stroke="#5e2a06" stroke-width="11" stroke-linecap="round"/>
+  <!-- teary eyes -->
+  <circle cx="198" cy="246" r="18" fill="#3a1a04"/>
+  <circle cx="314" cy="246" r="18" fill="#3a1a04"/>
+  <circle cx="203" cy="241" r="5" fill="#fff" opacity="0.85"/>
+  <circle cx="319" cy="241" r="5" fill="#fff" opacity="0.85"/>
+  <!-- tears -->
+  <path d="M182 266 q-10 40 2 64 q12 -24 -2 -64 z" fill="#7fd0ff" stroke="#3d9fe0" stroke-width="3"/>
+  <path d="M330 266 q10 40 -2 64 q-12 -24 2 -64 z" fill="#7fd0ff" stroke="#3d9fe0" stroke-width="3"/>
+  <!-- forced flat grin, trembling -->
+  <path d="M182 332 q22 14 44 2 q22 -12 44 2 q22 14 44 2" fill="none" stroke="#5e2a06" stroke-width="13" stroke-linecap="round"/>
+</svg>
