@@ -45,7 +45,7 @@ export default function ScorePanel({ score, subScores, checks, total, status, ph
   const recent = checks.slice(-5).reverse();
 
   return (
-    <section className="rounded-xl border border-line bg-panel/50 p-7 sm:p-9">
+    <section className="raise rounded-xl border border-line bg-panel p-7 sm:p-9">
       {/* header */}
       <div className="flex items-center justify-between">
         <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-faint">

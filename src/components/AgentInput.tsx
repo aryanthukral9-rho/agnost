@@ -36,7 +36,7 @@ export default function AgentInput({ running, onRun }: Props) {
   }
 
   return (
-    <section className="rounded-xl border border-line bg-panel/50 p-6">
+    <section className="raise rounded-xl border border-line bg-panel p-6">
       <div className="mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-ink-faint">Target</div>
 
       <Segmented

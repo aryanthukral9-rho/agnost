@@ -43,7 +43,7 @@ export default function Report({
   return (
     <div className="space-y-12">
       {/* summary panel */}
-      <section className="grid gap-8 rounded-xl border border-line bg-panel/50 p-7 sm:p-9 md:grid-cols-[auto_1fr] md:gap-12">
+      <section className="raise grid gap-8 rounded-xl border border-line bg-panel p-7 sm:p-9 md:grid-cols-[auto_1fr] md:gap-12">
         <div>
           <div className="font-mono text-[11px] uppercase tracking-[0.22em] text-ink-faint">Reliability score</div>
           <div className="mt-4 flex items-end gap-3">

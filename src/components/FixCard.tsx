@@ -12,7 +12,7 @@ export default function FixCard({ check }: { check: CheckResult }) {
   const sev = SEV[check.severity] ?? SEV.low;
 
   return (
-    <div className="rounded-lg border border-line bg-panel/40 p-5">
+    <div className="rounded-lg border border-line bg-panel p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.14em]">
           <span style={{ color: sev.color }}>{sev.label}</span>

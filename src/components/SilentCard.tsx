@@ -9,7 +9,7 @@ export default function SilentCard({ item }: { item: SilentFailure }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-lg border border-line bg-panel/40 p-5">
+    <div className="rounded-lg border border-line bg-panel p-5">
       <div className="mb-3 flex items-start justify-between gap-3 font-mono">
         <span className="text-[10px] uppercase tracking-[0.14em]" style={{ color: SILENT }}>
           Dropped intent
