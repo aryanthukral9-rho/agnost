@@ -97,8 +97,8 @@ export default function AgentInput({ running, onRun }: Props) {
             {showJudge && (
               <div className="mt-4 space-y-4">
                 <p className="font-sans text-[12px] leading-relaxed text-ink-faint">
-                  A model that flags replies which quietly dropped part of the ask. Blank = self-judge
-                  with the target (weaker; a stronger separate judge is recommended).
+                  A model that flags replies which quietly dropped part of the ask. Leave blank to skip
+                  silent-failure detection. Use a strong, separate model for trustworthy flags.
                 </p>
                 <Field label="Judge base URL" placeholder="https://api.openai.com/v1" value={judgeURL} onChange={setJudgeURL} />
                 <Field label="Judge model" placeholder="gpt-4o" value={judgeModel} onChange={setJudgeModel} />

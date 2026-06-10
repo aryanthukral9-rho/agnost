@@ -47,17 +47,14 @@ function serializeCheck(check, observed, passed, note) {
   };
 }
 
-// Pick the judge for silent-failure detection. Prefer an explicitly configured
-// (ideally stronger) judge endpoint; otherwise fall back to the agent under test
-// as a self-judge; otherwise there's no judge and the phase is skipped.
-function buildJudge(config, agent) {
+// Silent-failure detection runs ONLY when an explicit judge endpoint is given.
+// We don't auto self-judge: it's weak (a model grading itself) and adds ~6 slow
+// model calls per run that don't affect the score. No judge → phase is skipped.
+function buildJudge(config) {
   if (config.judge && config.judge.baseURL && config.judge.model) {
-    return { judge: openaiAgent(config.judge), label: `OpenAI-compatible (${config.judge.model})`, self: false };
+    return { judge: openaiAgent(config.judge), label: `OpenAI-compatible (${config.judge.model})` };
   }
-  if (typeof agent.complete === "function") {
-    return { judge: agent, label: `${agent.label} · self-judge`, self: true };
-  }
-  return { judge: null, label: null, self: false };
+  return { judge: null, label: null };
 }
 
 // POST /api/run  body: { mode: "demo"|"openai"|"generic", baseURL?, apiKey?, model? }
@@ -137,7 +134,7 @@ app.post("/api/run", async (req, res) => {
       subScores: subScores(results),
     });
 
-    await sleep(420); // deliberate pacing so the meme transition is felt
+    await sleep(90); // small gap so the live trace streams smoothly (not a wait)
   }
 
   if (closed) return;
@@ -176,7 +173,7 @@ app.post("/api/run", async (req, res) => {
       await sleep(500);
     }
   } else {
-    const { judge, label } = buildJudge(config, agent);
+    const { judge, label } = buildJudge(config);
     if (judge) {
       silentEnabled = true;
       judgeLabel = label;
